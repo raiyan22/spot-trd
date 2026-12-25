@@ -1,1 +1,3 @@
 journal/*.csv merge=union
+# The freeze records hashed this file with Windows line endings; keep its bytes identical on Linux and in the cloud.
+config/rules.yaml text eol=crlf

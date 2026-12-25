@@ -42,7 +42,9 @@ Thin, unproven edge: about **$1/yr on $25, $9/yr on $300** (return on capital ab
 ## Where things live
 - Code `spot_trd/` (`cli.py` entry; `run.py` card; `backtest.py` engine with `run_portfolio`/`run_backtest`/`entry_mode`; `strategy.py`, `sizing.py`, `regime.py`, `risk.py`; `watch.py` monitor; `dashboard.py`; `journal.py`; `decisions.py`; `growth.py`; study modules `audit`, `universe`, `challengers`, `risk_modes`, `intraday`, `milestone`, `capital`, `limit_entry`).
 - Config `config/` (`rules.yaml` frozen, `events.yaml`, `halal_universe.yaml`, `sharia_screen.yaml`, `watch.yaml`). Journals and logs `journal/`, `logs/` (UTC). Reports `reports/` (frozen pre-registrations and freeze JSONs, `growth_latest.md`, `cards/`, `archive/`).
-- Tests `uv run pytest -q` (141; keep them passing).
+- Tests `uv run pytest -q` (keep them all passing).
+- Skills `.claude/skills/`: `/verify` (run it after every change, before calling work done; it uses a throwaway copy) and `/weekly-checkup` (read-only report).
+- Never test by running `spot` commands in this folder: they write the live journal, and `cloud_sync` pushes it to GitHub.
 
 ## Working notes
 - Python 3.11 via uv; torch from the cu130 index (RTX 3060 available).
